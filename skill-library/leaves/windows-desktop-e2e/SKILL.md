@@ -24,3 +24,5 @@ Read only the matching detail:
 - Original scope/source context if needed: [preserved scope](references/source-scope.md).
 
 All original guide bytes are retained across the references; `references/source-layout.json` records reconstruction offsets and the original hash. The shared bounded-observation strategy is adapted from [Windows-MCP](https://github.com/CursorTouch/Windows-MCP). This Skill does not install or activate that MCP.
+
+If the native app is the release target, record the packaged build or installed version and, when the release changes it, an observed install, upgrade or persistence check on that package. Pass the actual device and business outcome to [release acceptance](../../../skills/evidence-based-acceptance/references/testing/release-acceptance.md).

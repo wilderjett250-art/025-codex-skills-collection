@@ -17,6 +17,46 @@
   "redirects": {
     "taste-skill": "frontend-design"
   },
+  "capabilityEntries": [
+    {
+      "id": "software-development",
+      "label": "软件开发能力",
+      "aliases": [
+        "软件能力开发",
+        "软件开发路由"
+      ],
+      "role": "查找产品测试和上线验收流程。",
+      "branches": [
+        {
+          "id": "testing",
+          "label": "测试",
+          "role": "按风险验证需求与实际业务结果。整产品验收另核对发布前后版本与适用的必过项。",
+          "tasks": [
+            "制定用例和风险覆盖、跑通目标端与接口行为",
+            "在适用的环境核对上线关键路径、权限、数据和恢复证据，区分发布前与发布后"
+          ],
+          "outputs": [
+            "可重放用例与证据",
+            "整产品上线结论、阻断与待验证项"
+          ],
+          "boundary": "网页端到端工具不代替微信真机；构建成功不等于需求通过；真实数据写测需隔离和授权。",
+          "skills": [
+            "evidence-based-acceptance",
+            "qa-methodology",
+            "e2e-testing"
+          ],
+          "workflow": "skills/evidence-based-acceptance/references/testing/WORKFLOW.md",
+          "aliases": [
+            "产品测试",
+            "测试与验收",
+            "上线验收",
+            "发布验收"
+          ],
+          "releaseWorkflow": "skills/evidence-based-acceptance/references/testing/release-acceptance.md"
+        }
+      ]
+    }
+  ],
   "entries": {
     "large-project-ops": {
       "terms": [
@@ -169,6 +209,27 @@
     "e2e-testing": {
       "terms": [
         "端到端测试 自动化测试 Playwright 浏览器测试 点击流程 登录流程 购物流程 页面验收 测试不稳定 E2E flaky browser test"
+      ],
+      "requiresAny": [
+        "端到端",
+        "e2e",
+        "Playwright",
+        "回归测试",
+        "自动化验收",
+        "流程验收",
+        "端到端验收",
+        "全链路验收",
+        "真机验收",
+        "端到端测试",
+        "购物流程",
+        "网页验收",
+        "浏览器验收",
+        "验收核心业务",
+        "用户路径",
+        "用户流程",
+        "页面验收",
+        "回归用户流程",
+        "业务流程"
       ]
     },
     "systematic-debugging": {

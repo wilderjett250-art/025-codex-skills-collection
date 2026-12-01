@@ -1,7 +1,8 @@
 // On-demand metadata search. Never reads Skill bodies, calls a model, or writes task history.
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { hasTerm } from './route-core.mjs';
+import path from 'node:path';
+import { hasTerm, routeTask } from './route-core.mjs';
 
 const segmenter = new Intl.Segmenter('zh', { granularity: 'word' });
 const stop = new Set(['the','and','for','with','this','that','from','skill','skills','帮我','一下','一个','我们','这个','如何','怎么','需要','可以','进行','是否','什么','的','了','帮助','用户','已有']);
@@ -30,9 +31,31 @@ function tokens(text) {
 }
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, ''));
 
+export function readRoutingProfile(catalogPath) {
+  const file = path.join(path.dirname(catalogPath), 'routing-profile.json');
+  return fs.existsSync(file) ? readJson(file) : undefined;
+}
+
+function capabilityOverview(query, discovery) {
+  const [section, branch, ...extra] = normalize(query).split('/').map(part => part.trim());
+  if (!section || branch === '' || extra.length) return undefined;
+  const matches = (entry, value) =>
+    [entry.id, entry.label, ...(entry.aliases ?? [])].some(term => normalize(term) === value);
+  const entry = (discovery.capabilityEntries ?? []).find(item => matches(item, section));
+  if (!entry || branch === undefined) return entry;
+  const selected = (entry.branches ?? []).find(item => matches(item, branch));
+  return selected && { ...selected, parent: entry.label };
+}
+
 export function searchSkills(query, catalog, discovery = {}, options = {}) {
   const limit = options.limit ?? 3;
   if (!Number.isInteger(limit) || limit < 1 || limit > 20) throw new Error('Limit must be 1..20');
+  const scoped = options.plane || options.domain || options.discipline || options.family;
+  const overview = !scoped && capabilityOverview(query, discovery);
+  if (overview) return {
+    schemaVersion: 1, advisory: true, query, status: 'overview', entry: overview,
+    candidateCount: 0, candidates: [], next: 'Choose the current workflow from this overview.',
+  };
   const requested = normalize(query).trim().replace(/^\$/, '');
   const exactName = discovery.redirects?.[requested] ?? requested;
   const queryTokens = [...new Set(tokens(query))];
@@ -57,6 +80,23 @@ export function searchSkills(query, catalog, discovery = {}, options = {}) {
       for (const term of weighted) frequencies.set(term, (frequencies.get(term) ?? 0) + 1);
       return { skill, frequencies, length: weighted.length };
     });
+  const profile = options.routingProfile;
+  const preferredRoutes = (profile?.routes ?? []).filter(route => route.preferForSearch === true);
+  if (!scoped && preferredRoutes.length && !catalog.skills.some(named)) {
+    const units = routeTask(query, catalog, { ...profile, routes: preferredRoutes }, limit).workUnits;
+    const owners = [...new Set(units.map(unit => unit.owner.name))];
+    const match = owners.length === 1 && docs.find(({skill}) => skill.name === owners[0]);
+    if (match) {
+      const s = match.skill;
+      return {
+        schemaVersion: 1, advisory: true, query, status: 'candidates-only', candidateCount: 1,
+        candidates: [{ name: s.name, description: s.trigger, path: s.skillPath,
+          canonicalPath: s.canonicalPath, source: s.source, score: 100,
+          matched: [], exact: false, route: units.find(unit => unit.owner.name === s.name).route }],
+        next: 'Read the selected owner when it matches the current task scope.',
+      };
+    }
+  }
   const averageLength = docs.reduce((total, d) => total + d.length, 0) / (docs.length || 1) || 1;
   const frequency = new Map(queryTokens.map((term) => [term, docs.filter((d) => d.frequencies.has(term)).length]));
   let ranked = docs.map(({ skill, frequencies, length }) => {
@@ -85,7 +125,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   try {
     const request = JSON.parse(fs.readFileSync(0, 'utf8').replace(/^\uFEFF/, ''));
     const catalog = readJson(request.catalogPath), discovery = readJson(request.discoveryPath);
-    process.stdout.write(JSON.stringify(searchSkills(request.query, catalog, discovery, request.options))
+    process.stdout.write(JSON.stringify(searchSkills(request.query, catalog, discovery, {
+      ...request.options, routingProfile: readRoutingProfile(request.catalogPath),
+    }))
       .replace(/[^\x00-\x7f]/g, (character) => `\\u${character.charCodeAt(0).toString(16).padStart(4, '0')}`));
   } catch (error) { process.stderr.write(`Skill search failed: ${error.message}\n`); process.exitCode = 1; }
 }

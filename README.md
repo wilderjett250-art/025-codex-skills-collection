@@ -134,6 +134,12 @@ node <codex-home>/skill-library/scripts/read-skill.mjs davinci-resolve-color
 
 通用代码质量审查强化现有产品/工程能力；全局规则保留阶段选择提醒和按需加载。MCP 负责访问设计、代码平台和真实运行环境，不替代领域 Skill，也不默认全部启用。七类能力借鉴与验证范围见[升级说明](presets/capability-upgrade-20261011.md)。
 
+## 产品测试与上线验收
+
+在 Codex 中用 `$evidence-based-acceptance` 验收当前产品，或按需检索「软件开发能力/上线验收」。先确认目标版本和环境，再核对实际业务路径、权限、数据与恢复证据。发布前和发布后分别给通过、待验证或失败结论。
+
+[测试工作流](skills/evidence-based-acceptance/references/testing/WORKFLOW.md) · [上线验收规则](skills/evidence-based-acceptance/references/testing/release-acceptance.md)
+
 ## 上下文成本与图文说明
 
 ```bash

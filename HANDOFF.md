@@ -1,6 +1,12 @@
 # Toolkit handoff
 
-## Current resume card — 2026-11-13
+## Current resume card — 2026-12-01
+
+- Read the [testing workflow](skills/evidence-based-acceptance/references/testing/WORKFLOW.md) and select the current verification step. Whole-product launch decisions use the [release gate](skills/evidence-based-acceptance/references/testing/release-acceptance.md).
+- Check the installed lookup for 软件开发能力/上线验收, then try a concrete release-acceptance request. The workflow starts from evidence for the requested release and reports any unverified target.
+- Portable testing references and route definitions cover this change. Actual product acceptance requires the project and target environment.
+
+## Previous resume card — 2026-11-13
 
 - Read `presets/shared-library-model-routing-20261113.md`, `README.md` model setup and `skills/skill-library-router/references/model-profiles.json` first. The older sections below are historical.
 - Current scope: common-library repairs plus exact-id, next-prompt model-context selection; 10 active + 292 on-demand Skills. No MCP credentials, raw client config, sessions, knowledge stores or private recovery files are included.

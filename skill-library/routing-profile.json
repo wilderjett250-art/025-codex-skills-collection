@@ -688,6 +688,219 @@
   ],
   "routes": [
     {
+      "name": "product-release-acceptance",
+      "kind": "capability",
+      "ownerSkills": [
+        "evidence-based-acceptance"
+      ],
+      "supportingSkills": [],
+      "sequence": 28,
+      "preferForSearch": true,
+      "aliases": [
+        "上线验收",
+        "发布验收",
+        "能不能上线",
+        "能否上线",
+        "是否可以上线",
+        "是否可上线",
+        "具备上线条件",
+        "发布就绪",
+        "ready to ship",
+        "production readiness"
+      ],
+      "aliasGroups": [
+        [
+          "上线前",
+          "发布前",
+          "发布后",
+          "上线后",
+          "候选版本"
+        ],
+        [
+          "验收",
+          "关键路径是否通过"
+        ],
+        [
+          "项目",
+          "产品",
+          "整体验收",
+          "整体验证",
+          "该版本",
+          "这个版本",
+          "正式版本"
+        ]
+      ],
+      "excludePromptAliases": [
+        "只写测试计划",
+        "只做测试计划",
+        "只做代码审查",
+        "只看日志",
+        "只跑单元测试",
+        "只测接口",
+        "只测真机",
+        "只测网页",
+        "只上传",
+        "只部署",
+        "是什么意思",
+        "是什么",
+        "教程",
+        "从需求到上线",
+        "从产品设计到上线",
+        "制定验收计划",
+        "写一份验收计划",
+        "制定测试计划",
+        "列验收清单"
+      ]
+    },
+    {
+      "name": "web-business-acceptance",
+      "kind": "capability",
+      "ownerSkills": [
+        "e2e-testing"
+      ],
+      "supportingSkills": [],
+      "sequence": 46,
+      "preferForSearch": true,
+      "aliasGroups": [
+        [
+          "浏览器",
+          "网页",
+          "Web",
+          "Playwright"
+        ],
+        [
+          "验收",
+          "端到端",
+          "业务流程",
+          "业务路径",
+          "用户路径",
+          "用户流程"
+        ],
+        [
+          "跑一遍",
+          "执行",
+          "核对",
+          "验收",
+          "回归",
+          "测试"
+        ]
+      ],
+      "excludePromptAliases": [
+        "小程序真机",
+        "只做接口",
+        "只验收 API",
+        "只截图",
+        "只上传",
+        "只制定",
+        "测试计划"
+      ],
+      "suppressedByRoutes": [
+        "product-release-acceptance"
+      ]
+    },
+    {
+      "name": "csharp-project-tests",
+      "kind": "capability",
+      "ownerSkills": [
+        "csharp-testing"
+      ],
+      "supportingSkills": [],
+      "sequence": 42,
+      "preferForSearch": true,
+      "aliasGroups": [
+        [
+          "C#",
+          "CSharp",
+          "ASP.NET Core"
+        ],
+        [
+          "单元测试",
+          "集成测试",
+          "测试用例",
+          "WebApplicationFactory",
+          "Testcontainers",
+          "xUnit"
+        ]
+      ],
+      "excludePromptAliases": [
+        "F#",
+        "FSharp",
+        "只部署",
+        "只上传"
+      ],
+      "suppressedByRoutes": [
+        "product-release-acceptance"
+      ]
+    },
+    {
+      "name": "fsharp-project-tests",
+      "kind": "capability",
+      "ownerSkills": [
+        "fsharp-testing"
+      ],
+      "supportingSkills": [],
+      "sequence": 41,
+      "preferForSearch": true,
+      "aliasGroups": [
+        [
+          "F#",
+          "FSharp",
+          "FsCheck",
+          "FsUnit"
+        ],
+        [
+          "测试",
+          "回归",
+          "验证属性",
+          "property-based"
+        ]
+      ],
+      "excludePromptAliases": [
+        "只部署",
+        "只上传"
+      ],
+      "suppressedByRoutes": [
+        "product-release-acceptance"
+      ]
+    },
+    {
+      "name": "native-windows-business-acceptance",
+      "kind": "capability",
+      "ownerSkills": [
+        "windows-desktop-e2e"
+      ],
+      "supportingSkills": [],
+      "sequence": 44,
+      "preferForSearch": true,
+      "aliasGroups": [
+        [
+          "WPF",
+          "WinForms",
+          "Win32",
+          "Windows 原生",
+          "Windows 桌面",
+          "Qt"
+        ],
+        [
+          "端到端",
+          "E2E",
+          "自动化测试",
+          "回归测试",
+          "业务验收",
+          "窗口验收",
+          "验证原生界面"
+        ]
+      ],
+      "excludePromptAliases": [
+        "只打开",
+        "只截图",
+        "只上传"
+      ],
+      "suppressedByRoutes": [
+        "product-release-acceptance"
+      ]
+    },
+    {
       "name": "existing-edge-session",
       "aliases": [
         "已有edge",

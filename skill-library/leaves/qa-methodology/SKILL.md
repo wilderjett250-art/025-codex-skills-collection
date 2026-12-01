@@ -17,3 +17,5 @@ Choose only the needed reference:
 - [Automation](references/test-automation.md) for runner/flake infrastructure.
 References are techniques, not permission to adopt mandatory independent agents, fixed retry counts, arbitrary coverage thresholds or unconditional escalation stops. Investigate a flaky check; do not report retries as a clean first pass.
 Use e2e-testing for user-journey execution and systematic-debugging for causal fault tracing. The resulting plan names what is checked, where, what observable outcome passes, and what remains unverified.
+
+For a release question, hand off a compact set of must-pass items with the target version, evidence required per case and explicit gaps. Reuse the project’s test record. The decision and post-deploy checks are in [release acceptance](../../../skills/evidence-based-acceptance/references/testing/release-acceptance.md); use [acceptance contract](references/acceptance-contract.md) for selecting cases and evidence.

@@ -7,6 +7,8 @@ description: Prevent unsupported completion claims for fixes, releases, uploads,
 
 Treat implementation, static checks, build, runtime behavior, upload, deployment, and device acceptance as separate facts.
 
+Whole-product testing and release acceptance use the shared [testing workflow](references/testing/WORKFLOW.md). For a release verdict, use [product release acceptance](references/testing/release-acceptance.md) and the evidence branches relevant to the target.
+
 1. Record the user's original action, expected observation, and the shortest execution chain between them before changing code.
 2. Choose the minimum direct check that exercises that same chain. Code inspection, tests, build, upload, and deployment are useful evidence, but none substitutes for a successful original action.
 3. Build an evidence ledger using [claim-gate.md](references/claim-gate.md). Every user-facing conclusion must name its evidence and may not exceed it.

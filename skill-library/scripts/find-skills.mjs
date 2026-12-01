@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { searchSkills } from './search-skills.mjs';
+import { readRoutingProfile, searchSkills } from './search-skills.mjs';
 
 const args = process.argv.slice(2);
 function option(...names) {
@@ -26,6 +26,7 @@ try {
     discipline: option('--discipline', '-Discipline'),
     family: option('--family', '-Family'),
     primaryRuntimeUnavailable: args.includes('--primary-runtime-unavailable'),
+    routingProfile: readRoutingProfile(catalogPath),
   };
   const scoped = catalog.skills.filter(skill => (!options.plane || skill.plane === options.plane)
     && (!options.domain || skill.domain === options.domain)
